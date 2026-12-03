@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Singapore Income Tax Planner YA2026 (blue)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--page:#F5F3EE;--panel:#FFFFFF;--ink:#14212B;--ink2:#667380;--gold:#0E7C72;--burg:#0C2D48;--rose:#0C2D48;--line:#E6E2D8;--ok:#2f6b4a;--warn:#B5651D;--accent:#E9A23B;--shadow:0 1px 2px rgba(12,45,72,.05),0 12px 32px -12px rgba(12,45,72,.14)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(900px 420px at 85% -80px,rgba(14,124,114,.13),transparent 70%),radial-gradient(700px 380px at 0 0,rgba(233,162,59,.10),transparent 65%),var(--page);background-attachment:fixed;color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+header{padding:44px 32px 8px;max-width:1240px;margin:0 auto}
+header .sub{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--gold);text-transform:uppercase;letter-spacing:.14em;display:flex;align-items:center;gap:10px}
+header .sub::before{content:"";width:26px;height:1px;background:var(--gold)}
+header h1{margin:10px 0 0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.02em;color:var(--burg);max-width:760px}
+header h1 em{font-style:italic;color:var(--gold)}
+header p{margin:12px 0 0;color:var(--ink2);max-width:560px;font-size:16px}
+nav{display:inline-flex;gap:4px;margin:24px 32px 0;padding:5px;background:rgba(12,45,72,.06);border-radius:999px;position:sticky;top:12px;z-index:5;backdrop-filter:blur(8px)}
+nav button{font:inherit;font-weight:600;font-size:14px;background:none;border:0;padding:9px 18px;color:var(--ink2);cursor:pointer;border-radius:999px;transition:.15s}
+nav button:hover{color:var(--burg)}
+nav button.on{background:var(--panel);color:var(--burg);box-shadow:0 1px 3px rgba(12,45,72,.15)}
+main{padding:22px 32px 34px;max-width:1240px;margin:0 auto}
+.tab{display:none}.tab.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}header{padding:28px 18px 4px}nav{margin:18px 14px 0;max-width:calc(100% - 28px);overflow-x:auto}main{padding:18px 14px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:var(--shadow)}
+.card.hero{background:linear-gradient(155deg,#0C2D48 0%,#0E4A5A 62%,#0E7C72 130%);color:#F4F8F7;border:0;position:relative;overflow:hidden}
+.card.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 38px rgba(255,255,255,.03),0 0 0 80px rgba(255,255,255,.02)}
+.card.hero .label{color:#9ADBD2}
+.card.hero .big{color:#fff}
+.card.hero .three div{border-top:1px solid rgba(255,255,255,.22)}
+.card.hero .three b{color:#fff}
+.card.hero .cmp td{border-bottom:1px solid rgba(255,255,255,.12);color:#E4EEF0}
+.card.hero .cmp tr.tot td{color:#fff;border-bottom:1px solid rgba(233,162,59,.7)}
+.card.hero .flag{background:rgba(255,255,255,.08);border-left-color:var(--accent);color:#F2E5CF}
+.card.hero .bar{background:rgba(255,255,255,.12);border-color:transparent}
+.card.hero .bar i{background:linear-gradient(90deg,#9ADBD2,#E9A23B)}
+.card.hero .btn{background:#fff;color:var(--burg)}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+details:last-child{border:0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:16px;color:var(--burg);list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"+";width:26px;height:26px;border-radius:50%;background:rgba(14,124,114,.1);color:var(--gold);font-weight:600;display:grid;place-items:center;font-size:16px;line-height:1}
+details[open] summary::after{content:"–"}
+summary::-webkit-details-marker{display:none}
+.row{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;padding:7px 0}
+.row .lab{font-size:14.5px;font-weight:500}.row .hint{display:block;font-size:12px;color:var(--ink2);font-weight:400}
+input,select{font:inherit;background:#FAF9F5;border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:var(--ink);width:100%;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover{border-color:#cfc9ba}
+input:focus,select:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(14,124,114,.16);background:#fff}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.btn{font:inherit;font-weight:700;background:var(--burg);color:#fff;border:0;border-radius:999px;padding:9px 18px;cursor:pointer;font-size:13.5px;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px -8px rgba(12,45,72,.5)}
+.btn.ghost{background:none;color:var(--burg);border:1px solid var(--burg)}
+.big{font-family:"Instrument Serif",Georgia,serif;font-size:68px;font-weight:400;letter-spacing:-.025em;color:var(--burg);line-height:1;margin-top:6px}
+.label{font-family:"JetBrains Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.13em;color:var(--gold)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}
+.three div{border-top:1px solid var(--line);padding-top:10px}
+.three b{display:block;font-size:22px;font-weight:700;margin-top:2px}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp td{padding:6px 0;border-bottom:1px solid var(--line)}
+.cmp td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cmp tr.tot td{font-weight:700;border-bottom:1px solid var(--gold)}
+.bar{height:8px;background:var(--page);border-radius:4px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--accent));border-radius:4px;transition:width .4s}
+.bar.over i{background:var(--warn)}
+table.br{width:100%;border-collapse:collapse;font-size:13px}
+table.br th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2);text-align:left;padding:4px 6px;border-bottom:1px solid var(--line)}
+table.br td{padding:5px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+table.br tr.act td{background:rgba(14,124,114,.1);font-weight:700;color:var(--burg)}
+table.br tr.act td:first-child{border-radius:8px 0 0 8px}table.br tr.act td:last-child{border-radius:0 8px 8px 0}
+.note{font-size:12.5px;color:var(--ink2)}
+.flag{border-left:3px solid var(--warn);padding:9px 12px;background:rgba(181,101,29,.08);font-size:13px;margin:14px 0 0;border-radius:0 10px 10px 0}
+.tip{border-left:3px solid var(--gold);padding:9px 12px;background:rgba(14,124,114,.07);font-size:13.5px;margin:8px 0;border-radius:0 10px 10px 0}
+.kids .row{grid-template-columns:1fr 200px}
+footer{padding:18px 32px 34px;font-size:12px;color:var(--ink2);max-width:1240px;margin:0 auto}
+.src td,.src th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px;vertical-align:top}
+.src th{font-family:"JetBrains Mono",monospace;font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.src a{color:var(--burg)}
+.cta{background:linear-gradient(135deg,#FFF7E8,#FFFFFF)}
+.cta p{font-family:"Instrument Serif",Georgia,serif;font-size:24px;line-height:1.2;color:var(--burg);margin:6px 0 14px}
+@media print{body>*:not(#report){display:none!important}#report{display:block;padding:8px;color:#000;font-size:12px;font-family:sans-serif}#report h1{font-size:20px;margin:0}#report table{width:100%;border-collapse:collapse}#report td{padding:3px 0;border-bottom:1px solid #ccc}#report td:last-child{text-align:right}}
+#report{display:none}
+</style>
+<style id="theme-gg">
+:root{--page:#10201A;--panel:#17302A;--ink:#F4EFE0;--ink2:#B7C4BA;--gold:#C9A96E;--burg:#F4EFE0;--rose:#4A1521;--line:rgba(201,169,110,.28);--ok:#7FC49A;--warn:#E3A268;--accent:#C9A96E;--shadow:none}
+body{background:#10201A;background-image:none}
+header h1,.big,.cta p{font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+header h1{color:#F4EFE0;font-size:clamp(32px,4.6vw,52px)}header h1 em{color:#C9A96E;font-style:normal}
+.big{font-size:60px;color:#F4EFE0}
+nav{background:#17302A}
+nav button.on{background:#C9A96E;color:#10201A;box-shadow:none}
+.card{background:#17302A;border:1px solid rgba(201,169,110,.28);box-shadow:none}
+.card.hero{background:#4A1521;border:1px solid #C9A96E}
+.card.hero::after{display:none}
+.card.hero .label{color:#C9A96E}
+.card.hero .big,.card.hero .three b{color:#F4EFE0}
+.card.hero .bar{background:rgba(0,0,0,.3)}
+.card.hero .bar i,.bar i{background:#C9A96E}
+.card.hero .cmp tr.tot td{border-bottom:1px solid #C9A96E}
+.card.hero .btn{background:#C9A96E;color:#2B0E15}
+.card.hero .flag{background:rgba(0,0,0,.22);border-left-color:#C9A96E;color:#F4EFE0}
+.btn{background:#C9A96E;color:#10201A}
+.btn:hover{box-shadow:none}
+input,select{background:#10201A;color:#F4EFE0;border:1px solid rgba(201,169,110,.3)}
+input:focus,select:focus{border-color:#C9A96E;box-shadow:0 0 0 3px rgba(201,169,110,.2);background:#10201A}
+select option{background:#10201A;color:#F4EFE0}
+summary{color:#F4EFE0}summary::after{background:rgba(201,169,110,.16);color:#C9A96E}
+.three b{color:#F4EFE0}
+.bar{background:#10201A}
+table.br tr.act td{background:#5A1A29;color:#F4EFE0}
+.tip{background:rgba(127,196,154,.12);border-left-color:#7FC49A}
+.flag{background:rgba(227,162,104,.12)}
+.cta{background:#5A1A29;border-color:#C9A96E}
+.cta p{color:#F4EFE0;font-size:22px}
+.cta .btn{background:#C9A96E;color:#2B0E15}
+.src a,a{color:#C9A96E}
+.note,footer{color:#B7C4BA}
+</style>
+<style id="theme-bgr">
+:root{--page:#070F1B;--panel:#0D1A2C;--line:rgba(201,169,110,.25)}
+body{background:#070F1B}
+nav{background:#0D1A2C}
+.card{background:#0D1A2C;border:1px solid rgba(201,169,110,.25)}
+.card.hero{background:#123A2F;border:1px solid #C9A96E}
+.card.hero .flag{border-left-color:#8E4A55;background:rgba(0,0,0,.2)}
+.card.hero .btn{background:#C9A96E;color:#070F1B}
+input,select{background:#070F1B}
+input:focus,select:focus{background:#070F1B}
+select option{background:#070F1B}
+.bar{background:#070F1B}
+table.br tr.act td{background:rgba(201,169,110,.16);color:#F4EFE0}table.br tr.act td:first-child{box-shadow:inset 3px 0 0 #C9A96E}
+.tip{background:rgba(108,204,179,.12);border-left-color:#6CCCB3}
+.flag{border-left-color:#8E4A55;background:rgba(142,74,85,.12)}
+.cta{background:#0D1A2C;border-color:rgba(108,204,179,.5)}
+.cta .btn{background:#6CCCB3;color:#070F1B;border:0}
+summary::after{background:rgba(201,169,110,.14)}
+.card.hero{transition:background .5s,border-color .5s}
+</style>
+<style id="theme-miss">
+.miss{display:flex;align-items:center;gap:14px;border:1px solid rgba(201,169,110,.22);border-radius:14px;padding:12px 14px;margin-top:10px;background:#091426}
+.miss i{flex:none;width:34px;height:34px;border-radius:10px;background:rgba(227,162,104,.14);color:#E3A268;display:grid;place-items:center;font-style:normal;font-weight:800}
+.miss div{flex:1;min-width:0}.miss b{display:block;font-size:15px;color:#F4EFE0}.miss span{display:block;font-size:12.5px;color:#B7C4BA;margin-top:2px}
+.miss em{font-style:normal;font-family:"JetBrains Mono",monospace;font-weight:700;color:#E3A268;white-space:nowrap}
+.miss-tot{margin-top:14px;border-radius:16px;padding:16px;text-align:center;background:#0a1a2b;border:1px solid rgba(227,162,104,.35);color:#F4EFE0}
+.miss-tot small{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:#E3A268}
+.miss-tot b{color:#E3A268;display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:44px;line-height:1.1;margin:4px 0}
+.miss-tot span{font-size:12px;opacity:.8}
+.rk-head{text-align:center;margin:10px 0 8px}.rk-head b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:52px;line-height:1;color:#E3A268}.rk-head span{display:block;font-size:14px;color:#B7C4BA;margin-top:6px}
+.rk-gauge{position:relative;height:32px;background:#091426;border:1px solid rgba(201,169,110,.22);border-radius:16px;margin:34px 0 8px}
+.rk-fill{position:relative;height:100%;min-width:40px;border-radius:16px;background:linear-gradient(90deg,#2d6a4f,#3ecfb2,#5b8dee,#e8b84b,#ff7c5c);transition:width .6s}
+.rk-fill i{position:absolute;right:-2px;top:-5px;width:4px;height:40px;background:#E3A268;border-radius:2px;box-shadow:0 0 10px rgba(232,184,75,.5)}
+.rk-fill em{position:absolute;right:0;top:-28px;transform:translateX(min(50%,20px));font-style:normal;font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:600;color:#E3A268;background:rgba(232,184,75,.15);padding:3px 10px;border-radius:4px;border:1px solid rgba(232,184,75,.4);white-space:nowrap}
+.rk-ticks{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:10px;color:#8FA09A;padding:0 4px;margin-bottom:14px}
+.rk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rk-stats div{text-align:center;padding:10px 6px;border-radius:10px;background:#091426;border:1px solid rgba(201,169,110,.22)}
+.rk-stats small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#8FA09A;margin-bottom:4px}.rk-stats b{font-family:"JetBrains Mono",monospace;font-size:17px;font-weight:600}
+.tb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid rgba(201,169,110,.22)}.tb-head b{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:20px;color:#F4EFE0}
+.tb-head span{display:flex;align-items:center;gap:10px;font-family:"JetBrains Mono",monospace;font-size:12px;color:#8FA09A}.tb-head strong{color:#E3A268;font-size:17px}
+.tb-bar{display:inline-block;width:90px;height:6px;border-radius:3px;background:#091426;overflow:hidden}.tb-bar u{display:block;height:100%;width:0;background:#E3A268;border-radius:3px;transition:width .5s}
+.tb-body{padding:18px 22px}.tbl-full{margin:0}.tbl-full th,.tbl-full td{padding:9px 22px!important}.tbl-full th:nth-child(n+2),.tbl-full td:nth-child(n+2){text-align:right}
+.tb-tip{padding:12px 22px;font-size:13px;color:#B7C4BA;border-top:1px solid rgba(201,169,110,.22);border-left:3px solid #7FA6F5;background:rgba(127,166,245,.06)}
+.tb-cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.tb-cta a{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 10px;border-radius:12px;font-family:"JetBrains Mono",monospace;font-size:13px;text-decoration:none;font-weight:600}
+.tb-tg{background:#E3A268;color:#0d1117}.tb-ig{border:1px solid rgba(201,169,110,.4);color:#F4EFE0;background:#0a1a2b}
+@media(max-width:520px){.tb-cta{grid-template-columns:1fr}}
+.miss i{background:rgba(255,124,92,.12)!important;color:#FF7C5C!important;border:1px solid rgba(255,124,92,.28)}.miss em{color:#FF7C5C!important}
+.miss-tot{background:rgba(255,124,92,.06)!important;border:1px solid rgba(255,124,92,.2)!important}.miss-tot small{color:#FF7C5C!important}.miss-tot b{color:#FF7C5C!important;font-family:"JetBrains Mono",monospace!important;font-size:30px!important;font-weight:600!important}
+.foot-rule{border-top:1px solid rgba(201,169,110,.25);margin-top:56px}
+.foot-wrap{max-width:900px;margin:32px auto 0;padding:0 18px;display:grid;gap:18px}
+.disc{border:1px solid #C9A96E;border-radius:16px;padding:20px 24px;background:rgba(201,169,110,.06)}
+.disc p{margin:8px 0 0;font-size:14px;line-height:1.8;color:#B7C4BA}.disc b{color:#F4EFE0}.disc a{color:#C9A96E}
+.foot-wrap .cta{text-align:center}
+</style>
+<style id="theme-int">
+.btn.g{background:transparent!important;border:1px solid rgba(244,239,224,.45);color:#F4EFE0!important;padding:7px 14px;font-size:13px}
+.btn.g:hover{background:rgba(244,239,224,.1)}
+.prog{display:flex;gap:8px;margin-bottom:8px}
+.ps{flex:1;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:#B7C4BA;font:inherit}
+.ps i{display:block;height:5px;border-radius:3px;background:#1a2b44;margin-bottom:6px;transition:background .3s}
+.ps.done i{background:#6CCCB3}
+.ps span{font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.ps.done span{color:#6CCCB3}
+input[type=range]{padding:0;border:0;background:none;height:30px;accent-color:#6CCCB3;cursor:pointer;box-shadow:none}
+input[type=range]:focus{background:none;box-shadow:none}
+.srow{margin-top:16px}
+.sl-h{display:flex;justify-content:space-between;font-weight:600;font-size:14.5px}
+.sl-h b{font-variant-numeric:tabular-nums;color:#6CCCB3}
+#evchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font:inherit;font-weight:600;font-size:13px;border:1px solid rgba(201,169,110,.45);background:none;color:#F4EFE0;border-radius:999px;padding:7px 14px;cursor:pointer;transition:background .15s}
+.chip:hover{background:rgba(201,169,110,.14)}
+#evchip{margin-top:12px;font-size:13.5px}
+#evchip .out{padding:10px 12px;border-radius:10px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+#evchip .out.down{background:rgba(108,204,179,.12);border-left:3px solid #6CCCB3}
+#evchip .out.up{background:rgba(201,169,110,.12);border-left:3px solid #C9A96E}
+#evchip .chip{padding:4px 12px;font-size:12px}
+#rcs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:620px){#rcs{grid-template-columns:1fr}}
+.rc{display:grid;gap:4px;border:1px solid rgba(201,169,110,.22);border-radius:14px;padding:12px 14px;background:#091426;align-content:start}
+.rc.on{border-color:rgba(108,204,179,.6);background:rgba(108,204,179,.06)}
+.rc.dis{opacity:.55}
+.rt{font-weight:700;font-size:14.5px}.rs{font-size:12px;color:#B7C4BA}
+.rv{font-size:12px;color:#6CCCB3;font-family:"JetBrains Mono",monospace;min-height:16px}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:4px}
+.ctl b{min-width:18px;text-align:center;font-variant-numeric:tabular-nums}
+.sw{width:44px;height:26px;border-radius:13px;border:1px solid rgba(201,169,110,.4);background:#14233a;position:relative;cursor:pointer;padding:0;transition:background .2s}
+.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:#B7C4BA;transition:left .2s,background .2s}
+.sw.on{background:#6CCCB3;border-color:#6CCCB3}.sw.on::after{left:20px;background:#070F1B}
+.sw:disabled{cursor:not-allowed}
+.st{width:30px;height:30px;border-radius:50%;border:1px solid rgba(201,169,110,.4);background:none;color:#F4EFE0;font-size:18px;cursor:pointer;line-height:1;padding:0}
+.st:hover{background:rgba(108,204,179,.15)}
+.bb{position:relative;margin:58px 0 70px}
+.bb .tr{position:relative;height:28px;border-radius:14px;overflow:hidden;background:linear-gradient(90deg,#3F8F6F 0%,#6CCCB3 22%,#5E8DE8 45%,#D9B45C 68%,#EA8466 100%)}
+.bb .cv{position:absolute;right:0;top:0;bottom:0;background:#14233a;transition:width .45s}
+.bb .pin{position:absolute;top:-8px;bottom:-8px;width:4px;margin-left:-2px;border-radius:2px;background:#D9B45C;transition:left .45s}
+.bb .tag{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#2a2a24;border:1px solid rgba(217,180,92,.6);color:#E7C46C;border-radius:8px;padding:5px 11px;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:12px}
+.bb .pin.with{background:#6CCCB3;top:-4px;bottom:-4px;opacity:.95}
+.bb .pin.with .tag{bottom:auto;top:calc(100% + 6px);background:#10272a;border-color:rgba(108,204,179,.6);color:#6CCCB3}
+.bb .ax{position:absolute;top:calc(100% + 50px);font-family:"JetBrains Mono",monospace;font-size:11px;color:#8C9BB0;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#6CCCB3;color:#070F1B;padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:30}
+#toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+nav button{white-space:nowrap}
+@media(min-width:901px){nav{margin-left:max(32px,calc((100vw - 1240px)/2 + 32px))}}
+@media(min-width:901px){#tax .grid{align-items:stretch}.stick{position:sticky;top:76px}}
+details.wk{margin:0 0 6px}
+details.wk summary{font-size:13.5px;padding:8px 0;color:#F4EFE0}
+#bandNow{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:end;margin:14px 0 8px}
+@media(max-width:560px){#bandNow{grid-template-columns:1fr;gap:16px}}
+#bandNow .bl b{display:block;font-size:56px;line-height:1;font-weight:800;letter-spacing:-.03em;color:#C9A96E;font-variant-numeric:tabular-nums}
+#bandNow .bl span{display:block;margin-top:8px;font-size:14px;color:#F4EFE0;font-weight:600}
+#bandNow .bl em{display:block;margin-top:2px;font-style:normal;font-size:12.5px;color:#B7C4BA}
+#bandNow .stairs{display:flex;align-items:flex-end;gap:5px;height:92px}
+#bandNow .stairs i{flex:1;border-radius:5px 5px 2px 2px;background:#1d3250;transition:background .3s}
+#bandNow .stairs i.past{background:rgba(201,169,110,.4)}
+#bandNow .stairs i.cur{background:#C9A96E;box-shadow:0 0 0 2px rgba(201,169,110,.25)}
+.sb-n{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:10px 0 14px}
+.sb-n div{border-top:1px solid rgba(201,169,110,.25);padding-top:8px}
+.sb-n small{display:block;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase}
+.sb-n b{font-size:32px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sb-n .p small,.sb-n .p b{color:#C9A96E}.sb-n .s small,.sb-n .s b{color:#6CCCB3}
+.sb-bar{display:flex;height:38px;border-radius:19px;overflow:hidden;background:#14233a}
+.sb-bar .sv{background:#6CCCB3;width:0;transition:width .35s ease}
+.sb-bar .py{background:#C9A96E;flex:1;min-width:0}
+.sb-leg{display:flex;gap:20px;margin-top:10px;font-size:13px;color:#B7C4BA}
+.sb-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#sbMsg{margin-top:10px;font-size:14.5px}#sbMsg b{color:#6CCCB3}
+.sb-sl{margin-top:8px;padding-top:4px;border-top:1px solid rgba(201,169,110,.18)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<header><div class="sub">Year of Assessment 2026 · income earned in 2025</div><h1>Keep more of what you <em>earn</em>.</h1><p>See your YA2026 tax in a minute, then the reliefs that could put more of your income to work for your future.</p></header>
+<nav id="nav">
+  <button class="on" data-t="tax">Tax &amp; reliefs</button>
+  <button data-t="cpf">CPF</button>
+  <button data-t="nr">Non-resident</button>
+  <button data-t="src">Sources</button>
+</nav>
+<main>
+
+<!-- TAX -->
+<section class="tab on" id="tax">
+ <div class="grid">
+  <div>
+  <div class="card">
+   <div id="prog" class="prog"></div>
+   <details open id="d-inc"><summary>About you &amp; income</summary>
+    <div class="row"><span class="lab">Age as at 31 Dec 2025<span class="hint">Sets earned income relief</span></span><input id="age" type="number" inputmode="numeric" value="35"></div>
+    <div class="row"><span class="lab">Gender<span class="hint">Unlocks working mother's child relief</span></span><select id="gender"><option value="">Select</option><option value="male">Male</option><option value="female">Female</option></select></div>
+    <div class="row"><span class="lab">Employment income (S$, before CPF)<span class="hint">Year ended 31 Dec 2025</span></span><input id="emp" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">Allowable employment expenses</span><input id="exp" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">Trade / business income (net)</span><input id="trade" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">Rental &amp; other taxable income (net)</span><input id="other" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">Approved donations (S$)<span class="hint">IPC donations get a 2.5× deduction</span></span><input id="don" type="number" inputmode="decimal" value="" placeholder="0"></div>
+   </details>
+   <details id="d-fam"><summary>Family reliefs</summary>
+    <div class="row"><span class="lab">Spouse relief</span><select id="spouse"><option value="0">None</option><option value="2000">Spouse – S$2,000</option><option value="5500">Spouse with disability – S$5,500</option></select></div>
+    <div class="row"><span class="lab">Qualifying children<span class="hint">S$4,000 each (S$7,500 if disabled)</span></span><select id="nkids"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+    <div class="row"><span class="lab">Any child with a disability?</span><input id="kdis" type="number" inputmode="numeric" value="" placeholder="0" min="0" placeholder="how many"></div>
+    <div class="row" id="mumRow" style="display:none"><span class="lab">I am a married / divorced / widowed working mother<span class="hint">Unlocks WMCR and grandparent caregiver relief</span></span><input id="mum" type="checkbox"></div>
+    <div id="kids" class="kids"></div>
+    <div class="row"><span class="lab">Grandparent caregiver relief (S$3,000)<span class="hint">Working mothers only; caregiver earns ≤ S$8,000</span></span><input id="gcr" type="checkbox"></div>
+    <div class="row"><span class="lab">Parents living with you<span class="hint">S$9,000 each · aged 55+, income ≤ S$8,000</span></span><input id="p1" type="number" inputmode="numeric" value="" placeholder="0" min="0" max="2"></div>
+    <div class="row"><span class="lab">Parents living apart (you spend ≥ S$2,000)<span class="hint">S$5,500 each · max 2 parents in total</span></span><input id="p2" type="number" inputmode="numeric" value="" placeholder="0" min="0" max="2"></div>
+    <div class="row"><span class="lab">Siblings with disability<span class="hint">S$5,500 each</span></span><input id="sib" type="number" inputmode="numeric" value="" placeholder="0" min="0"></div>
+    <div class="row"><span class="lab">NSman self relief</span><select id="ns"><option value="0">None</option><option value="1500">Not active – S$1,500</option><option value="3000">Active – S$3,000</option><option value="3500">Key appointment, not active – S$3,500</option><option value="5000">Key appointment, active – S$5,000</option></select></div>
+   </details>
+   <details id="d-ret"><summary>Retirement &amp; insurance reliefs</summary>
+    <div class="row"><span class="lab">Employee CPF contributions (S$/yr)<span class="hint">Compulsory only. <a href="#" id="estcpf" style="color:var(--burg)">Estimate from salary</a></span></span><input id="cpf" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">CPF cash top-up: self (max S$8,000)</span><input id="top1" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">CPF cash top-up: family (max S$8,000)</span><input id="top2" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">SRS contribution in 2025<span class="hint">Cap S$15,300 (SC/PR) or S$35,700 (foreigner)</span></span><input id="srs" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">I am a foreigner (SRS cap)</span><input id="foreign" type="checkbox"></div>
+    <div class="row"><span class="lab">Life insurance premiums paid (S$)<span class="hint">Life policies only, not hospitalisation or riders</span></span><input id="lip" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">Sum assured (optional)<span class="hint">Relief ≤ 7% of this</span></span><input id="lisa" type="number" inputmode="decimal" value="" placeholder="0"></div>
+   </details>
+   <details id="d-oth"><summary>Other</summary>
+    <div class="row"><span class="lab">Parenthood Tax Rebate used this year (S$)<span class="hint">From your IRAS PTR notice</span></span><input id="ptr" type="number" inputmode="decimal" value="" placeholder="0"></div>
+    <div class="row"><span class="lab">Other reliefs not listed (S$)</span><input id="orel" type="number" inputmode="decimal" value="" placeholder="0"></div>
+   </details>
+  </div>
+  <div class="stick">
+  <div class="card hero" style="margin-top:20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div class="label">Estimated tax payable · YA2026</div><button class="btn" id="dl">Download PDF report</button></div>
+    <div class="big" id="net">S$0</div><div class="note" id="effnote" style="color:#F4EFE0;opacity:.85;margin-top:6px"></div>
+    <div class="three">
+     <div><span class="label">Chargeable</span><b id="chg">S$0</b></div>
+     <div><span class="label">Effective rate</span><b id="eff">0.0%</b></div>
+     <div><span class="label">Top band</span><b id="mar">0%</b></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px"><button class="btn g" id="img">Save as image</button><button class="btn g" id="lnk">Copy link</button></div>
+    <details class="wk"><summary>Show the working</summary><table class="cmp" id="steps"></table></details>
+    <div style="margin-top:12px"><div class="label" style="display:flex;justify-content:space-between"><span>Relief cap</span><span id="capl">S$0 / S$80,000</span></div><div class="bar" id="capb"><i style="width:0"></i></div></div>
+    <div class="flag" id="rebnote">No YA2026 personal income tax rebate is listed by IRAS (the rebate ran for YA2024 and YA2025 only), so none is applied. Many other tools still assume S$200.</div>
+   </div>
+   <div class="card" style="margin-top:20px">
+    <div class="label">Your tax: what you pay, what you save</div>
+    <div class="sb-n"><div class="p"><small>You pay</small><b id="sbPay">S$0</b></div><div class="s"><small>You save</small><b id="sbSave">S$0</b></div></div>
+    <div class="sb-bar"><div class="sv" id="sbBar"></div><div class="py"></div></div>
+    <div class="sb-leg"><span><i style="background:#6CCCB3"></i>You save</span><span><i style="background:#C9A96E"></i>You pay</span></div>
+    <div id="sbMsg"></div>
+    <div class="sb-sl"></div>
+    <div class="srow"><div class="sl-h"><span>SRS contribution</span><b id="srsv">S$0</b></div><input type="range" id="srsr" min="0" max="15300" step="100" value="0"><div class="note" id="srss"></div></div>
+    <div class="srow"><div class="sl-h"><span>CPF cash top-up (self and family)</span><b id="topv">S$0</b></div><input type="range" id="topr" min="0" max="16000" step="100" value="0"><div class="note" id="tops"></div></div>
+   </div>
+   <div class="card" style="margin-top:20px">
+    <div class="label">Where your wealth can work harder</div>
+    <p style="margin:8px 0 6px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Every dollar saved is a dollar earned.</p>
+    <div id="whatif" class="note" style="margin-top:6px"></div>
+   </div>
+  </div>
+  </div>
+
+  <div>
+   <div class="card">
+   <div class="label">Reliefs and life events</div>
+   <p style="margin:6px 0 0;font-size:14px;color:#B7C4BA">Tap an event to see what it does to your tax, or switch individual reliefs on and off.</p>
+   <div id="evchips"></div>
+   <div id="evchip"></div>
+   <div id="rcs"></div>
+  </div>
+   <div class="card" style="margin-top:20px;padding:0;overflow:hidden" id="missCard">
+    <div class="tb-head"><b>YA2026 Tax Brackets</b><span>Effective rate <strong id="tbEff">0.0%</strong><i class="tb-bar"><u id="tbBar"></u></i></span></div>
+    <div class="tb-body">
+    <div id="bandNow" style="display:none"></div>
+    <div id="rankBox" style="display:none">
+     <div class="label">Where you rank among Singapore earners</div>
+     <div class="rk-head"><b id="rkBig">Top 1%</b><span id="rkSub"></span></div>
+     <div class="rk-gauge"><div class="rk-fill" id="rkFill"><i></i><em id="rkTag">Top 1%</em></div></div>
+     <div class="rk-ticks"><span>Bottom</span><span>50%</span><span>Top 30%</span><span>Top 10%</span><span>Top 1%</span></div>
+     <div class="rk-stats"><div><small>Effective rate</small><b id="rkEff" style="color:#6CCCB3">0%</b></div><div><small>Tax bracket</small><b id="rkBr" style="color:#E3A268">0%</b></div><div><small>Tax payable</small><b id="rkTax" style="color:#7FA6F5">S$0</b></div></div>
+     <hr style="border:0;border-top:1px solid var(--line);margin:18px 0 14px">
+    </div>
+    <div class="label" style="color:#F4EFE0;font-family:'Instrument Serif',Georgia,serif;font-size:19px;letter-spacing:0;text-transform:none">What you're not doing to reduce your tax</div>
+    <p style="margin:6px 0 4px;font-size:14px;color:var(--ink2)" id="missSub">Enter your income to see what is left on the table.</p>
+    <div id="missList"></div>
+    <div class="miss-tot" id="missTot" style="display:none"><small>You're leaving on the table</small><b id="missSum">S$0</b><span>in potential tax savings this year. Each line is counted after the ones above it and stops at the S$80,000 relief cap. Illustrative, not tax advice.</span></div>
+    <div class="tb-cta" id="tbCta" style="display:none"><a class="tb-tg" target="_blank" rel="noopener" href="https://t.me/jxremy?text=Hi%20Jeremy!%20I%20tried%20your%20tax%20planner%20and%20want%20to%20fix%20my%20tax.">&#9992; Talk to Jeremy to fix this</a><a class="tb-ig" target="_blank" rel="noopener" href="https://www.instagram.com/jxremyyy_/">Follow @jxremyyy_</a></div>
+    </div>
+    <table class="br tbl-full" id="bands"></table>
+    <div class="tb-tip" id="tbTip">Your active bracket is highlighted.</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- CPF -->
+<section class="tab" id="cpf-tab">
+ <div class="grid">
+  <div class="card">
+   <div class="row"><span class="lab">Monthly salary (S$)</span><input id="csal" type="number" inputmode="decimal" value="" placeholder="0"></div>
+   <div class="row"><span class="lab">Age group</span><select id="cage"><option value="0">55 and below</option><option value="1">Above 55 to 60</option><option value="2">Above 60 to 65</option><option value="3">Above 65 to 70</option><option value="4">Above 70</option></select></div>
+   <p class="note">Rates are for Singapore Citizens and Singapore PRs from the third year, wages above S$750 a month. PR first and second year tables are not included.</p>
+  </div>
+  <div class="card">
+   <div class="label">Contribution · from 1 Jan 2026</div>
+   <table class="cmp" id="cpfout"></table>
+   <p class="note">Wages counted up to the S$8,000 monthly ordinary wage ceiling. Annual bonus is not included here.</p>
+  </div>
+ </div>
+</section>
+
+<!-- NR -->
+<section class="tab" id="nr">
+ <div class="grid">
+  <div class="card">
+   <div class="row"><span class="lab">Type of income</span><select id="nrt"><option value="emp">Employment income</option><option value="oth">Director's fees, consultant fees, rent, other</option></select></div>
+   <div class="row"><span class="lab">Income in Singapore (S$)</span><input id="nri" type="number" inputmode="decimal" value="" placeholder="0"></div>
+   <p class="note">Non-residents get no personal reliefs. Employment income may be exempt for short stays. Check IRAS for that and for any reduced withholding rate.</p>
+  </div>
+  <div class="card">
+   <div class="label">Estimated tax</div>
+   <div class="big" id="nrtax">S$0</div>
+   <p id="nrnote" class="note"></p>
+  </div>
+ </div>
+</section>
+
+<!-- SOURCES -->
+<section class="tab" id="src">
+ <div class="card">
+  <p>Every figure in this tool comes from the pages below, read on 16 Oct 2026. Where IRAS or CPF Board change a figure, this tool needs updating.</p>
+  <table class="src" style="width:100%;border-collapse:collapse">
+   <tr><th>Figure</th><th>Value used</th><th>Source</th></tr>
+   <tr><td>Resident tax bands</td><td>0% on first S$20,000 rising to 24% above S$1,000,000 (13 bands)</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">IRAS · Individual income tax rates</a></td></tr>
+   <tr><td>Personal income tax rebate</td><td>None for YA2026 (only YA2024 and YA2025 listed)</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/personal-income-tax-rebate">IRAS · Personal Income Tax Rebate</a></td></tr>
+   <tr><td>Relief cap; relief list</td><td>S$80,000 total</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs">IRAS · Tax reliefs</a></td></tr>
+   <tr><td>Earned income relief</td><td>S$1,000 / 6,000 / 8,000 by age at 31 Dec 2025, capped at earned income</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/earned-income-relief">IRAS · Earned Income Relief</a></td></tr>
+   <tr><td>Spouse relief</td><td>S$2,000 / S$5,500 disability</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/spouse-relief-spouse-relief-(disability)">IRAS · Spouse Relief</a></td></tr>
+   <tr><td>Qualifying child relief</td><td>S$4,000 / S$7,500 disability per child</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/qualifying-child-relief-(qcr)-child-relief-(disability)">IRAS · QCR</a></td></tr>
+   <tr><td>Working mother's child relief</td><td>S$8,000 / 10,000 / 12,000 (1st, 2nd, 3rd+; born 2024 or later); 15% / 20% / 25% of earned income (earlier). Total capped at earned income; QCR + WMCR ≤ S$50,000 per child</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/working-mother's-child-relief-(wmcr)">IRAS · WMCR</a></td></tr>
+   <tr><td>Parent relief</td><td>S$9,000 living together, S$5,500 apart; up to 2 dependants</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/parent-relief-parent-relief-(disability)">IRAS · Parent Relief</a></td></tr>
+   <tr><td>Grandparent caregiver; sibling (disability)</td><td>S$3,000; S$5,500 each</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/grandparent-caregiver-relief">IRAS · GCR</a>, <a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/sibling-relief-(disability)">Sibling</a></td></tr>
+   <tr><td>NSman self relief</td><td>S$1,500 / 3,000 / 3,500 / 5,000</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/nsman-relief-(self-wife-and-parent)">IRAS · NSman relief</a></td></tr>
+   <tr><td>Life insurance relief</td><td>Nil if employee CPF ≥ S$5,000; else lower of (S$5,000 − CPF) and premiums or 7% of sum assured</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/life-insurance-relief">IRAS · Life Insurance Relief</a></td></tr>
+   <tr><td>CPF cash top-up relief</td><td>S$8,000 self + S$8,000 family</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/tax-reliefs/central-provident-fund-(cpf)-cash-top-up-relief">IRAS · CPF Cash Top-up Relief</a></td></tr>
+   <tr><td>SRS</td><td>Cap S$15,300 SC/PR, S$35,700 foreigners; 50% of withdrawals taxable</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/special-tax-schemes/srs-contributions">IRAS · SRS</a></td></tr>
+   <tr><td>Donations</td><td>2.5× deduction for approved IPC donations</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-reliefs-rebates-and-deductions/donations">IRAS · Donations</a></td></tr>
+   <tr><td>Non-resident rates</td><td>Employment: higher of 15% or resident rates. Other: 24%</td><td><a target="_blank" href="https://www.iras.gov.sg/taxes/individual-income-tax/basics-of-individual-income-tax/tax-residency-and-tax-rates/individual-income-tax-rates">IRAS · Individual income tax rates</a></td></tr>
+   <tr><td>CPF rates and ceiling</td><td>From 1 Jan 2026: 20/17 (≤55), 18/16, 12.5/12.5, 7.5/9, 5/7.5 (employee/employer %); ceiling S$8,000</td><td><a target="_blank" href="https://www.cpf.gov.sg/employer/employer-obligations/how-much-cpf-contributions-to-pay">CPF Board · Contribution rates</a></td></tr>
+  </table>
+  <p class="note">CPF rates are due to rise for senior employees from 1 Jan 2027 (CPF Board, updated 21 May 2026).</p>
+ </div>
+</section>
+</main>
+<div class="foot-rule"></div>
+<div class="foot-wrap">
+ <div class="disc"><div class="label">Disclaimer</div><p>The figures generated by this tool are <b>estimates only</b>, based solely on the information you have entered. They do not constitute tax advice and may not reflect your actual tax liability. Tax rules, reliefs and rebates are subject to change and individual circumstances may vary. You are strongly encouraged to <b>verify all figures independently</b> and consult a qualified tax advisor or refer directly to the Inland Revenue Authority of Singapore (<a href="https://www.iras.gov.sg" target="_blank" rel="noopener">iras.gov.sg</a>) before making any financial decisions. The creator of this tool accepts no responsibility for errors, omissions, or outcomes arising from reliance on these estimates.</p></div>
+   
+ <div class="card cta" style="margin:0">
+  <div class="label">Want a second pair of eyes?</div>
+  <p>Want to learn how to earn money by paying taxes? (Yes, it's possible)</p>
+  <a class="btn" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://t.me/jxremy?text=Hi%20Jeremy!%20I%20tried%20your%20tax%20planner%20and%20have%20a%20question.">Message Jeremy on Telegram</a>
+ </div>
+ </div>
+<footer>An estimate from the figures above, not tax advice, and not a promise of any outcome. Your own Notice of Assessment from IRAS is what counts.</footer>
+<div id="report"></div>
+
+<div id="toast"></div>
+<script>
+const BANDS=[[20000,0],[10000,.02],[10000,.035],[40000,.07],[40000,.115],[40000,.15],[40000,.18],[40000,.19],[40000,.195],[40000,.20],[180000,.22],[500000,.23],[Infinity,.24]];
+const CPFR=[[.20,.17],[.18,.16],[.125,.125],[.075,.09],[.05,.075]]; // [employee, employer] from 1 Jan 2026
+const $=id=>document.getElementById(id);
+const n=id=>Math.max(0,parseFloat($(id).value)||0);
+const S=x=>'S$'+Math.round(x).toLocaleString('en-SG');
+const P=x=>(x*100).toFixed(1)+'%';
+function tax(c){let r=Math.max(0,c),t=0;for(const[w,rt]of BANDS){const k=Math.min(r,w);t+=k*rt;r-=k;if(r<=0)break}return t}
+function topRate(c){let r=c,rt=0;for(const[w,x]of BANDS){if(r<=0)break;rt=x;r-=w}return rt}
+function cpfRelief(sal,ageIdx){const[e]=CPFR[ageIdx];return Math.min(sal,8000)*e*12}
+
+// children rows
+function drawKids(){
+  const k=parseInt($('nkids').value),mum=$('mum').checked,box=$('kids');
+  const old=[...box.querySelectorAll('select')].map(s=>s.value);
+  box.innerHTML='';
+  if(!mum||!k)return;
+  for(let i=0;i<k;i++){
+    const d=document.createElement('div');d.className='row';
+    d.innerHTML=`<span class="lab">Child ${i+1} (oldest first): WMCR<span class="hint">Singapore Citizen child only</span></span><select class="kid"><option value="new">Born / adopted 2024 or later</option><option value="old">Born / adopted before 2024</option><option value="none">Not a Singapore Citizen / no WMCR</option></select>`;
+    box.appendChild(d);if(old[i])d.querySelector('select').value=old[i];
+  }
+  box.querySelectorAll('select').forEach(s=>s.addEventListener('change',calc));
+}
+
+function applyGender(){
+  const fem=$('gender').value==='female';
+  $('mumRow').style.display=fem?'':'none';
+  if(!fem){$('mum').checked=false;$('gcr').checked=false}
+}
+function calc(){
+  applyGender();
+  const emp=n('emp'),exp=Math.min(n('exp'),emp),trade=n('trade'),other=n('other');
+  const earned=Math.max(0,emp-exp)+trade;
+  const totalInc=earned+other;
+  const donDed=Math.min(n('don')*2.5,totalInc);
+  const assessable=Math.max(0,totalInc-donDed);
+
+  const age=n('age');
+  let eir=age>=60?8000:age>=55?6000:1000; eir=Math.min(eir,earned);
+  const nk=parseInt($('nkids').value),kdis=Math.min(n('kdis'),nk);
+  const qcr=(nk-kdis)*4000+kdis*7500;
+  // WMCR per child, with QCR+WMCR <= 50,000 per child
+  let wm=0;const mum=$('mum').checked;
+  if(mum&&nk){
+    const sels=[...document.querySelectorAll('select.kid')];
+    sels.forEach((s,i)=>{
+      if(s.value==='none')return;
+      const fixed=[8000,10000,12000][Math.min(i,2)],pct=[.15,.20,.25][Math.min(i,2)];
+      let a=s.value==='new'?fixed:earned*pct;
+      const q=i<kdis?7500:4000; a=Math.min(a,50000-q);
+      wm+=a;
+    });
+    wm=Math.min(wm,earned);
+  }
+  const gcr=mum&&$('gcr').checked?3000:0;
+  let p1=Math.min(n('p1'),2),p2=Math.min(n('p2'),2-p1);
+  const parent=p1*9000+p2*5500;
+  const sib=n('sib')*5500, ns=parseFloat($('ns').value), sp=parseFloat($('spouse').value);
+  const cpf=n('cpf');
+  const t1=Math.min(n('top1'),8000),t2=Math.min(n('top2'),8000);
+  const srsCap=$('foreign').checked?35700:15300, srs=Math.min(n('srs'),srsCap);
+  let li=0;
+  if(cpf<5000&&n('lip')>0){li=Math.min(5000-cpf,n('lip'));if(n('lisa')>0)li=Math.min(li,n('lisa')*.07)}
+  const orel=n('orel');
+  const rows=[['Earned income relief',eir],['Spouse relief',sp],['Qualifying child relief',qcr],["Working mother's child relief",wm],['Grandparent caregiver relief',gcr],['Parent relief',parent],['Sibling relief',sib],['NSman relief',ns],['CPF relief',cpf],['CPF cash top-up relief',t1+t2],['SRS relief',srs],['Life insurance relief',li],['Other reliefs',orel]];
+  const raw=rows.reduce((s,r)=>s+r[1],0), rel=Math.min(raw,80000);
+  const chg=Math.max(0,assessable-rel), gross=tax(chg);
+  const ptr=Math.min(n('ptr'),gross), net=Math.max(0,gross-ptr);
+
+  window.LAST={net,chg,eff:totalInc?net/totalInc:0,totalInc,steps:null};anim($('net'),net,S);anim($('chg'),chg,S);
+  anim($('eff'),totalInc?net/totalInc:0,P);$('mar').textContent=(topRate(chg)*100).toFixed(1).replace('.0','')+'%';
+  const st=[['Employment income, net of expenses',S(Math.max(0,emp-exp))],['Trade, rental and other income',S(trade+other)]];
+  if(donDed)st.push(['Less: donation deduction (2.5×)','−'+S(donDed)]);
+  st.push(['Assessable income',S(assessable)]);
+  rows.filter(r=>r[1]>0).forEach(r=>st.push(['  '+r[0],'−'+S(r[1])]));
+  st.push(['Total reliefs (capped at S$80,000)','−'+S(rel)]);
+  st.push(['Chargeable income',S(chg)]);st.push(['Tax on chargeable income',S(gross)]);
+  if(ptr)st.push(['Less: Parenthood Tax Rebate','−'+S(ptr)]);
+  LAST.steps=st;$('steps').innerHTML=st.map((r,i)=>{const t=/^(Assessable|Chargeable|Total reliefs)/.test(r[0]);return`<tr class="${t?'tot':''}"><td>${r[0].replace(/^ +/,'&nbsp;&nbsp;')}</td><td>${r[1]}</td></tr>`}).join('')+`<tr class="tot"><td>Tax payable</td><td>${S(net)}</td></tr>`;
+  const pct=Math.min(raw/80000,1)*100;
+  $('capl').textContent=S(Math.min(raw,80000))+' / S$80,000';
+  $('capb').className='bar'+(raw>80000?' over':'');$('capb').firstElementChild.style.width=pct+'%';
+
+  // bands
+  let lo=0;$('bands').innerHTML='<tr><th>Chargeable income</th><th>Rate</th><th>Cum. tax</th></tr>'+BANDS.map(([w,r])=>{const hi=lo+w;const act=chg>lo&&chg<=hi;const lab=w===Infinity?`Above ${S(lo)}`:`${S(lo)} – ${S(hi)}`;const g=w===Infinity?'':S(tax(hi));const row=`<tr class="${act?'act':''}"><td>${lab}</td><td>${+(r*100).toFixed(1)}%</td><td>${g}</td></tr>`;lo=hi;return row}).join('');
+
+  {let lo=0,i=0;for(;i<BANDS.length-1;i++){if(chg<=lo+BANDS[i][0])break;lo+=BANDS[i][0]}
+   const [w,r]=BANDS[i],hi=lo+w,rate=+(r*100).toFixed(1);
+   const range=w===Infinity?'above '+S(lo):S(lo)+' to '+S(hi);LAST.bandInfo={i,rate,range};
+   $('bandNow').innerHTML=`<div class="bl"><b>${rate}%</b><span>${chg>0?'tax on your next dollar':'the first S$20,000 is tax-free'}</span><em>${chg>0?'income '+range:''}</em></div><div class="stairs" aria-hidden="true">${BANDS.map(([bw,rt],k)=>`<i class="${k<i?'past':k===i?'cur':''}" style="height:${Math.max(8,rt/.24*100)}%"></i>`).join('')}</div>`}
+  // what-if
+  const capRoom=Math.max(0,80000-raw), items=[];
+  const save=x=>{const add=Math.min(x,capRoom);return tax(chg)-tax(Math.max(0,chg-add))};
+  const srsRoom=srsCap-srs, topRoom=(8000-t1)+(8000-t2);
+  if(chg>0){
+    if(srsRoom>0)items.push(`SRS: up to ${S(srsRoom)} more allowed. Contributing it could save about <b>${S(save(srsRoom))}</b> this year. Only 50% of SRS withdrawals are taxable later.`);
+    if(topRoom>0)items.push(`CPF cash top-up: up to ${S(topRoom)} more relief available (self and family). Could save about <b>${S(save(topRoom))}</b>.`);
+    if(capRoom<=0)items.push('You are at the S$80,000 relief cap, so extra reliefs add nothing.');
+  }
+  {const room=srsRoom+topRoom,sv=chg>0&&room>0?save(room):0,s=net>0?Math.max(0,Math.min(1,1-sv/net)):1;
+  const k=Math.max(0,Math.min(1,(s-.3)/.6)),m=k*k*(3-2*k),A=[78,30,40],B=[14,66,54],mix=(x,y)=>Math.round(x+(y-x)*m),c=[mix(A[0],B[0]),mix(A[1],B[1]),mix(A[2],B[2])],hero=document.querySelector('.card.hero');hero.style.background='rgb('+c.join(',')+')';
+  hero.style.borderColor=m>.85?'#6CCCB3':m>.4?'#C9A96E':'#8E4A55';
+  $('effnote').textContent=net===0?'No tax payable.':sv<1?'You are already at your lowest possible tax on these figures.':'Up to '+S(sv)+' of this could be saved with the reliefs you have not fully used ('+Math.round(s*100)+'% efficient).';}
+  afterCalc({chg,raw,rows,totalInc,net,srs,t1,t2,srsCap,capRoom,srsRoom,topRoom,svTotal:(chg>0&&(srsRoom+topRoom)>0)?save(srsRoom+topRoom):0});
+  $('whatif').innerHTML=chg>0?items.map(t=>`<div class="tip">${t}</div>`).join('')+'<p class="note">Illustrative. Savings are computed on your figures above and stop where the S$80,000 cap is reached.</p>':'Enter your income to see the room left on SRS and CPF top-ups.';
+}
+
+function calcCpf(){
+  const sal=n('csal'),a=parseInt($('cage').value),[e,r]=CPFR[a],w=Math.min(sal,8000);
+  const rows=[['Wage counted (ceiling S$8,000)',S(w)],['Employee rate',P(e)],['Employer rate',P(r)],['Employee, per month',S(w*e)],['Employer, per month',S(w*r)],['Total, per month',S(w*(e+r))],['Employee, per year',S(w*e*12)],['Employer, per year',S(w*r*12)]];
+  $('cpfout').innerHTML=rows.map((x,i)=>`<tr class="${i==5?'tot':''}"><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+}
+function calcNr(){
+  const inc=n('nri'),t=$('nrt').value;let tx,note;
+  if(t==='emp'){const f=inc*.15,rs=tax(inc);tx=Math.max(f,rs);note=f>=rs?'15% flat is higher than resident rates, so 15% applies.':'Resident rates (no reliefs) are higher than 15%, so they apply.'}
+  else{tx=inc*.24;note='24% flat from YA2024.'}
+  $('nrtax').textContent=S(tx);$('nrnote').textContent=inc?note+' Effective rate '+P(tx/inc)+'.':'';
+}
+
+// ---------- interactive layer ----------
+function anim(el,to,f){
+  if(el._v===undefined||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){el._v=to;el.textContent=f(to);return}
+  cancelAnimationFrame(el._r);const from=el._v,t0=performance.now(),d=450;
+  const step=ts=>{const k=Math.min(1,(ts-t0)/d),e=1-Math.pow(1-k,3),v=from+(to-from)*e;el._v=v;el.textContent=f(v);if(k<1)el._r=requestAnimationFrame(step);else{el._v=to;el.textContent=f(to)}};
+  el._r=requestAnimationFrame(step);
+}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(e._h);e._h=setTimeout(()=>e.classList.remove('on'),2800)}
+const fire=id=>$(id).dispatchEvent(new Event('input',{bubbles:true}));
+function setv(id,v){const e=$(id);if(e.type==='checkbox')e.checked=!!v;else e.value=v;fire(id)}
+const srsCapNow=()=>$('foreign').checked?35700:15300;
+
+function snap(){const o={};document.querySelectorAll('#tax input[id]:not([type=range]),#tax select[id]').forEach(e=>o[e.id]=e.type==='checkbox'?e.checked:e.value);o.kids=[...document.querySelectorAll('select.kid')].map(s=>s.value);return o}
+function restore(o,run){document.querySelectorAll('#tax input[id]:not([type=range]),#tax select[id]').forEach(e=>{if(!(e.id in o))return;if(e.type==='checkbox')e.checked=!!o[e.id];else e.value=o[e.id]});drawKids();document.querySelectorAll('select.kid').forEach((s,i)=>{if(o.kids&&o.kids[i])s.value=o.kids[i]});if(run)calc()}
+function shareLink(){const o=snap(),c={};for(const k in o){const v=o[k];if(k==='kids'){if(v.length)c.kids=v;continue}if(v===''||v===false)continue;c[k]=v}
+  const b=btoa(unescape(encodeURIComponent(JSON.stringify(c)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return location.href.split('#')[0]+'#d='+b}
+
+// life events
+const EVENTS=[
+ ['+S$10k bonus',()=>setv('emp',n('emp')+10000),''],
+ ['Get married',()=>setv('spouse','2000'),'Assumes your spouse earns S$8,000 or less.'],
+ ['Have a child',()=>setv('nkids',Math.min(5,parseInt($('nkids').value)+1)),''],
+ ['Support a parent',()=>setv('p1',Math.min(2-n('p2'),n('p1')+1)),'Assumes they live with you, are 55+ and earn S$8,000 or less.'],
+ ['Top up family CPF',()=>setv('top2',8000),''],
+ ['S$10k into SRS',()=>setv('srs',Math.min(srsCapNow(),n('srs')+10000)),'']
+];
+$('evchips').innerHTML=EVENTS.map((e,i)=>`<button class="chip" data-e="${i}">${e[0]}</button>`).join('');
+let undoSnap=null,chipT=null;
+$('evchips').addEventListener('click',ev=>{const b=ev.target.closest('[data-e]');if(!b)return;
+  const i=+b.dataset.e,before=LAST.net;undoSnap=snap();EVENTS[i][1]();const after=LAST.net,d=after-before;
+  const msg=Math.abs(d)<1?'no change to your tax':(d<0?'tax down '+S(-d):'tax up '+S(d));
+  $('evchip').innerHTML=`<div class="out ${d<0?'down':'up'}"><span><b>${EVENTS[i][0]}</b>: ${msg} (${S(before)} to ${S(after)}). ${EVENTS[i][2]}</span><button class="chip" id="undo">Undo</button></div>`;
+  clearTimeout(chipT);chipT=setTimeout(()=>{$('evchip').innerHTML=''},12000)});
+$('evchip').addEventListener('click',ev=>{if(ev.target.id==='undo'&&undoSnap){restore(undoSnap,true);$('evchip').innerHTML='';undoSnap=null}});
+
+// relief cards
+const DEFS=[
+ {k:'spouse',t:'Spouse relief',s:'S$2,000 · spouse earns S$8,000 or less',a:2000,sw:1,cnt:()=>$('spouse').value!=='0'?1:0,set:c=>setv('spouse',c?'2000':'0')},
+ {k:'kid',t:'Qualifying child',s:'S$4,000 each',a:4000,cnt:()=>parseInt($('nkids').value),set:c=>setv('nkids',c),max:()=>5},
+ {k:'mum',t:"Working mother's child relief",s:'Married, divorced or widowed · S$8k to S$12k per child',a:0,sw:1,cnt:()=>$('mum').checked?1:0,set:c=>setv('mum',!!c),dis:()=>$('gender').value!=='female'},
+ {k:'gcr',t:'Grandparent caregiver',s:'S$3,000 · working mothers only',a:3000,sw:1,cnt:()=>$('gcr').checked?1:0,set:c=>setv('gcr',!!c),dis:()=>!$('mum').checked},
+ {k:'p1',t:'Parent living with you',s:'S$9,000 each · aged 55+, income S$8,000 or less',a:9000,cnt:()=>n('p1'),set:c=>setv('p1',c),max:()=>2-n('p2')},
+ {k:'p2',t:'Parent living apart',s:'S$5,500 each · you spend S$2,000 or more',a:5500,cnt:()=>n('p2'),set:c=>setv('p2',c),max:()=>2-n('p1')},
+ {k:'sib',t:'Sibling with disability',s:'S$5,500 each',a:5500,cnt:()=>n('sib'),set:c=>setv('sib',c),max:()=>5}
+];
+function renderCards(x){
+  const saveOn=a=>{const e=Math.max(0,Math.min(a,80000-(x.raw-a)));return tax(x.chg+e)-tax(x.chg)};
+  const saveOff=a=>{const add=Math.min(a,Math.max(0,80000-x.raw));return tax(x.chg)-tax(Math.max(0,x.chg-add))};
+  const wm=(x.rows.find(r=>r[0].startsWith("Working mother"))||[0,0])[1];
+  $('rcs').innerHTML=DEFS.map(d=>{
+    const c=d.cnt(),on=c>0,dis=d.dis&&d.dis();let v='';
+    if(d.k==='mum'&&dis)v='select Female under About you';
+    else if(d.k==='mum')v=on?(wm>0?'saving '+S(saveOn(wm)):''):'unlocks WMCR and caregiver relief';
+    else if(dis)v='switch on working mother first';
+    else v=on?'saving '+S(saveOn(d.a*c)):'could save '+S(saveOff(d.a));
+    const ctl=d.sw?`<button class="sw ${on?'on':''}" data-k="${d.k}" data-a="t" role="switch" aria-checked="${on}" ${dis?'disabled':''} aria-label="${d.t}"></button>`
+      :`<button class="st" data-k="${d.k}" data-a="-" aria-label="fewer">−</button><b>${c}</b><button class="st" data-k="${d.k}" data-a="+" aria-label="more">+</button>`;
+    return `<div class="rc ${on?'on':''} ${dis?'dis':''}"><div class="rt">${d.t}</div><div class="rs">${d.s}</div><div class="rv">${v}</div><div class="ctl">${ctl}</div></div>`}).join('');
+}
+$('rcs').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(!b||b.disabled)return;
+  const d=DEFS.find(z=>z.k===b.dataset.k),c=d.cnt(),a=b.dataset.a;
+  if(a==='t')d.set(c?0:1);else if(a==='+')d.set(Math.min(d.max(),c+1));else d.set(Math.max(0,c-1))});
+
+// sliders
+$('srsr').addEventListener('input',e=>setv('srs',e.target.value));
+$('topr').addEventListener('input',e=>{const v=+e.target.value;$('top1').value=Math.min(v,8000);$('top2').value=Math.max(0,v-8000);fire('top1')});
+
+// band bar
+function renderSaveBar(x){
+  const used=x.srs+x.t1+x.t2,eff=Math.max(0,Math.min(used,80000-(x.raw-used)));
+  const ptr=n('ptr'),baseNet=Math.max(0,tax(x.chg+eff)-ptr),saved=Math.max(0,baseNet-x.net);
+  Object.assign(LAST,{baseNet,saved,usedSRS:x.srs,usedTop:x.t1+x.t2,more:x.svTotal});
+  anim($('sbPay'),x.net,S);anim($('sbSave'),saved,S);
+  $('sbBar').style.width=(baseNet>0?saved/baseNet*100:0)+'%';
+  const more=x.svTotal>=1?` <b>${S(x.svTotal)}</b> more is possible.`:'';
+  $('sbMsg').innerHTML=x.chg<=0&&x.net<=0?'Enter your income to see how much you could keep.':(saved<1?'Use the sliders to see how much you could keep.'+more:'You have saved <b>'+S(saved)+'</b> so far.'+more);
+}
+
+// progress
+document.querySelectorAll('details[id]').forEach(d=>d.addEventListener('input',()=>{d.dataset.t=1}));
+function renderProgress(x){
+  const fam=['spouse','nkids','kdis','p1','p2','sib','ns'].some(id=>(parseFloat($(id).value)||0)>0)||$('mum').checked||$('gcr').checked||$('d-fam').dataset.t;
+  const ret=['cpf','top1','top2','srs','lip'].some(id=>n(id)>0)||$('d-ret').dataset.t;
+  const st=[['d-inc','1 Income',x.totalInc>0],['d-fam','2 Family',!!fam],['d-ret','3 Retirement',!!ret]];
+  $('prog').innerHTML=st.map(s=>`<button class="ps ${s[2]?'done':''}" data-o="${s[0]}"><i></i><span>${s[1]}</span></button>`).join('');
+}
+$('prog').addEventListener('click',ev=>{const b=ev.target.closest('[data-o]');if(!b)return;const d=$(b.dataset.o);d.open=true;d.scrollIntoView({behavior:'smooth',block:'nearest'})});
+
+const SG_PCT=[[50,66000,'Top 50%'],[70,100000,'Top 30%'],[80,150000,'Top 20%'],[90,205000,'Top 10%'],[95,297000,'Top 5%'],[98,470000,'Top 2%'],[99,760000,'Top 1%']];
+function rankOf(inc){if(inc<66000)return{p:Math.round(inc/66000*50),l:'Bottom half'};let r=SG_PCT[0];for(const z of SG_PCT)if(inc>=z[1])r={p:z[0],l:z[2]};return r}
+function renderRank(x){
+  const box=$('rankBox');if(x.totalInc<=0){box.style.display='none';$('tbEff').textContent='0.0%';$('tbBar').style.width='0';return}
+  box.style.display='block';const r=rankOf(x.totalInc);const ef=x.totalInc?x.net/x.totalInc:0;$('tbEff').textContent=P(ef);$('tbBar').style.width=Math.min(100,ef/.24*100)+'%';$('tbTip').textContent='Your active bracket is highlighted. Effective rate '+P(ef)+'.';
+  $('rkBig').textContent=r.l;$('rkTag').textContent=r.l;$('rkFill').style.width=Math.min(Math.max(r.p,5),99)+'%';
+  $('rkSub').textContent=r.p>=90?`You earn more than ${r.p}% of Singaporeans. Smart tax planning matters at your level.`:r.p>=70?`You earn more than ${r.p}% of Singaporeans. You have significant room to optimise.`:`You earn more than ${r.p}% of Singaporeans.`;
+  $('rkEff').textContent=P(x.totalInc?x.net/x.totalInc:0);$('rkBr').textContent=((LAST&&LAST.mar)||$('mar').textContent);$('rkTax').textContent=S(x.net);
+}
+
+function renderMissed(x){
+  const list=[];let chg=x.chg,room=Math.max(0,80000-x.raw),sum=0;
+  const take=(a)=>{const add=Math.min(a,room);const s=tax(chg)-tax(Math.max(0,chg-add));chg=Math.max(0,chg-add);room-=add;sum+=s;return s};
+  if(x.chg>0){
+    if(x.srsRoom>0){const s=take(x.srsRoom);list.push(['SRS contribution',`Only ${S(x.srs)} of your ${S(x.srsCap)} SRS allowance used`,s])}
+    if(x.topRoom>0){const s=take(x.topRoom);list.push(['CPF cash top-up',`${S(x.topRoom)} of top-up relief unused (self and family)`,s])}
+    if(parseFloat($('spouse').value)===0){const s=take(2000);list.push(['Spouse relief','Up to S$2,000 if your spouse earned S$4,000 or less',s])}
+    if(n('p1')+n('p2')<2){const s=take(9000);list.push(['Parent relief','Up to S$9,000 per parent living with you (S$5,500 if apart); the parent must qualify',s])}
+    if(n('don')===0){const s=tax(chg)-tax(Math.max(0,chg-12500));sum+=s;list.push(['250% donation deduction','If you gave S$5,000 to an approved charity (IPC): S$12,500 deduction, outside the S$80,000 cap',s])}
+  }
+  $('missList').innerHTML=list.map(r=>`<div class="miss"><i>✗</i><div><b>${r[0]}</b><span>${r[1]}</span></div><em>−${S(r[2])}</em></div>`).join('');
+  $('missSub').textContent=x.chg>0?`Based on your ${S(x.totalInc)} income, here is what is still unclaimed:`:'Enter your income to see what is left on the table.';
+  $('missTot').style.display=x.chg>0&&sum>=1?'block':'none';$('tbCta').style.display=x.chg>0&&sum>=1?'grid':'none';$('missSum').textContent=S(sum)+'/year';
+}
+
+function afterCalc(x){
+  const hero=document.querySelector('.card.hero');
+  Object.assign(LAST,{raw:x.raw,sv:x.svTotal,mar:$('mar').textContent,hero:hero.style.background,heroBorder:hero.style.borderColor});
+  const sr=$('srsr'),tr=$('topr');sr.max=x.srsCap;
+  if(document.activeElement!==sr)sr.value=x.srs;if(document.activeElement!==tr)tr.value=x.t1+x.t2;
+  $('srsv').textContent=S(x.srs);$('topv').textContent=S(x.t1+x.t2);
+  const sv=a=>{const e=Math.max(0,Math.min(a,80000-(x.raw-a)));return tax(x.chg+e)-tax(x.chg)};
+  $('srss').textContent=x.srs>0?'Saves you '+S(sv(x.srs))+' in tax this year':'Up to '+S(x.srsCap)+' allowed';
+  $('tops').textContent=(x.t1+x.t2)>0?'Saves you '+S(sv(x.t1+x.t2))+' in tax this year':'Up to S$16,000 allowed (S$8,000 self, S$8,000 family)';
+  renderCards(x);renderSaveBar(x);renderProgress(x);renderMissed(x);renderRank(x);
+}
+
+// image and link
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function wrapT(g,text,x,y,maxW,lh){let line='';for(const w of text.split(' ')){const t=line?line+' '+w:w;if(g.measureText(t).width>maxW&&line){g.fillText(line,x,y);line=w;y+=lh}else line=t}g.fillText(line,x,y);return y}
+async function makeCanvas(){
+  try{await document.fonts.ready}catch(e){}
+  const L=LAST,W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const F=(w,s)=>w+' '+s+'px "Hanken Grotesk",system-ui,sans-serif',M=s=>s+'px "JetBrains Mono",monospace';
+  g.fillStyle='#070F1B';g.fillRect(0,0,W,H);g.fillStyle='#6CCCB3';g.fillRect(0,0,W,10);
+  g.fillStyle='#C9A96E';g.font=M(24);g.fillText('YA2026 · INCOME TAX ESTIMATE',80,110);
+  rr(g,80,150,920,460,28);g.fillStyle=L.hero;g.fill();g.strokeStyle=L.heroBorder;g.lineWidth=2;g.stroke();
+  g.fillStyle='#C9A96E';g.font=M(22);g.fillText('ESTIMATED TAX PAYABLE',120,210);
+  g.fillStyle='#F4EFE0';g.font=F(800,150);g.fillText(S(L.net),120,360);
+  [['CHARGEABLE',S(L.chg)],['EFFECTIVE RATE',P(L.eff)],['TOP BAND',L.mar]].forEach((s,i)=>{const x=120+i*290;g.fillStyle='#C9A96E';g.font=M(18);g.fillText(s[0],x,480);g.fillStyle='#F4EFE0';g.font=F(700,44);g.fillText(s[1],x,535)});
+  g.fillStyle='#C9A96E';g.font=M(20);g.fillText('RELIEF CAP USED',80,690);g.textAlign='right';g.fillStyle='#F4EFE0';g.fillText(S(Math.min(L.raw,80000))+' / S$80,000',1000,690);g.textAlign='left';
+  rr(g,80,710,920,16,8);g.fillStyle='#14233a';g.fill();
+  const fw=Math.max(16,920*Math.min(L.raw/80000,1));rr(g,80,710,fw,16,8);g.fillStyle='#C9A96E';g.fill();
+  rr(g,80,790,920,170,20);g.fillStyle='rgba(108,204,179,.12)';g.fill();g.fillStyle='#6CCCB3';g.fillRect(80,810,6,130);
+  g.fillStyle='#F4EFE0';g.font=F(600,36);
+  wrapT(g,L.sv>=1?'Up to '+S(L.sv)+' of this could be saved with SRS and CPF top-ups.':(L.net>0?'Already at the lowest possible tax on these figures.':'No tax payable.'),120,860,840,50);
+  g.fillStyle='#F4EFE0';g.font=F(800,70);wrapT(g,'Every dollar saved is a dollar earned.',80,1080,920,84);
+  g.fillStyle='#B7C4BA';g.font=F(400,24);g.fillText('Estimate based on IRAS YA2026 figures. Not tax advice.',80,1262);
+  g.fillStyle='#6CCCB3';g.font=M(28);g.fillText('t.me/jxremy',80,1308);
+  return c;
+}
+$('img').addEventListener('click',async()=>{const c=await makeCanvas();c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tax-estimate-YA2026.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Image saved')})});
+$('lnk').addEventListener('click',()=>{const u=shareLink();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>toast('Link copied. It contains the figures you entered.'),()=>prompt('Copy this link:',u));else prompt('Copy this link:',u)});
+
+// ---------- paged PDF export (16:9, 4 pages) ----------
+const PW=1920,PH=1080,FF=(w,s)=>w+' '+s+'px "Hanken Grotesk",system-ui,sans-serif',MF=s=>s+'px "JetBrains Mono",monospace';
+function pdfPage(n,title){
+  const c=document.createElement('canvas');c.width=PW;c.height=PH;const g=c.getContext('2d');g.textBaseline='alphabetic';
+  g.fillStyle='#070F1B';g.fillRect(0,0,PW,PH);g.fillStyle='#6CCCB3';g.fillRect(0,0,PW,10);
+  g.fillStyle='#C9A96E';g.font=MF(26);g.fillText(title.toUpperCase(),120,110);g.textAlign='right';g.fillText(n+' / 4',PW-120,110);g.textAlign='left';
+  g.fillStyle='#B7C4BA';g.font=FF(400,23);g.fillText('Estimate based on IRAS YA2026 figures. Not tax advice. Your Notice of Assessment from IRAS is what counts.',120,1010);
+  g.fillStyle='#6CCCB3';g.font=MF(28);g.textAlign='right';g.fillText('t.me/jxremy',PW-120,1010);g.textAlign='left';
+  return [c,g];
+}
+function buildPages(){
+  const L=LAST,pages=[];
+  // 1 result
+  {const [c,g]=pdfPage(1,'YA2026 income tax estimate');
+   rr(g,120,170,1680,590,36);g.fillStyle=L.hero;g.fill();g.strokeStyle=L.heroBorder;g.lineWidth=3;g.stroke();
+   g.fillStyle='#C9A96E';g.font=MF(28);g.fillText('ESTIMATED TAX PAYABLE',180,250);
+   g.fillStyle='#F4EFE0';g.font=FF(800,250);g.fillText(S(L.net),180,470);
+   g.font=FF(600,34);wrapT(g,$('effnote').textContent,180,540,1560,44);
+   [['CHARGEABLE',S(L.chg)],['EFFECTIVE RATE',P(L.eff)],['TOP BAND',L.mar]].forEach((s,i)=>{const x=180+i*540;g.fillStyle='#C9A96E';g.font=MF(22);g.fillText(s[0],x,640);g.fillStyle='#F4EFE0';g.font=FF(700,64);g.fillText(s[1],x,710)});
+   g.fillStyle='#F4EFE0';g.font=FF(800,64);g.fillText('Every dollar saved is a dollar earned.',120,890);
+   pages.push(c)}
+  // 2 pay vs save
+  {const [c,g]=pdfPage(2,'What you pay, what you save');
+   g.fillStyle='#C9A96E';g.font=MF(28);g.fillText('YOU PAY',120,230);g.fillText('YOU SAVE',1000,230);
+   g.font=FF(800,170);g.fillStyle='#C9A96E';g.fillText(S(L.net),120,400);g.fillStyle='#6CCCB3';g.fillText(S(L.saved),1000,400);
+   rr(g,120,470,1680,90,45);g.fillStyle='#C9A96E';g.fill();
+   if(L.saved>0&&L.baseNet>0){g.save();rr(g,120,470,1680,90,45);g.clip();g.fillStyle='#6CCCB3';g.fillRect(120,470,Math.max(90,1680*L.saved/L.baseNet),90);g.restore()}
+   g.fillStyle='#6CCCB3';g.beginPath();g.arc(128,620,10,0,7);g.fill();g.fillStyle='#B7C4BA';g.font=FF(400,30);g.fillText('You save',150,630);
+   g.fillStyle='#C9A96E';g.beginPath();g.arc(350,620,10,0,7);g.fill();g.fillStyle='#B7C4BA';g.fillText('You pay',372,630);
+   g.fillStyle='#F4EFE0';g.font=FF(600,46);
+   wrapT(g,L.net<=0?'No tax payable on these figures.':(L.saved>=1?'You have saved '+S(L.saved)+' so far.'+(L.more>=1?' '+S(L.more)+' more is possible with SRS and CPF top-ups.':''):(L.more>=1?'Up to '+S(L.more)+' could be saved with SRS and CPF top-ups.':'Nothing more to save from SRS and CPF top-ups on these figures.')),120,740,1680,62);
+   g.fillStyle='#B7C4BA';g.font=MF(26);g.fillText('SRS '+S(L.usedSRS)+'   ·   CPF cash top-up '+S(L.usedTop),120,900);
+   pages.push(c)}
+  // 3 working
+  {const [c,g]=pdfPage(3,'How we got there');
+   const rows=L.steps.map(r=>[r[0].replace(/^ +/,'   '),r[1]]).concat([['Tax payable',S(L.net)]]);
+   const rh=Math.min(62,760/rows.length);let y=190+rh*.7;
+   rows.forEach(r=>{const strong=/^(Assessable|Chargeable|Total reliefs|Tax payable)/.test(r[0]);
+     g.fillStyle=strong?'#F4EFE0':'#B7C4BA';g.font=FF(strong?700:400,32);g.fillText(r[0],120,y);g.textAlign='right';g.fillText(r[1],1800,y);g.textAlign='left';
+     g.fillStyle='rgba(201,169,110,.28)';g.fillRect(120,y+rh*.3,1680,1.5);y+=rh});
+   pages.push(c)}
+  // 4 band
+  {const [c,g]=pdfPage(4,'Your tax band');
+   const b=L.bandInfo||{i:0,rate:0,range:''};
+   g.fillStyle='#C9A96E';g.font=FF(800,240);g.fillText(b.rate+'%',120,400);
+   g.fillStyle='#F4EFE0';g.font=FF(600,40);g.fillText(L.chg>0?'tax on your next dollar':'the first S$20,000 is tax-free',120,480);
+   g.fillStyle='#B7C4BA';g.font=MF(30);if(L.chg>0)g.fillText('income '+b.range,120,540);
+   const n=BANDS.length,bw=(980-12*14)/n;
+   BANDS.forEach(([w,rt],k)=>{const h=Math.max(20,rt/.24*420),x=820+k*(bw+14);rr(g,x,700-h,bw,h,8);g.fillStyle=k<b.i?'rgba(201,169,110,.4)':k===b.i?'#C9A96E':'#1d3250';g.fill()});
+   g.fillStyle='#F4EFE0';g.font=FF(800,52);wrapT(g,"Want to learn how to earn money by paying taxes? (Yes, it's possible)",120,830,1680,64);
+   g.fillStyle='#B7C4BA';g.font=FF(400,26);g.fillText('Sources: IRAS (individual income tax rates, tax reliefs), CPF Board (contribution rates). Resident rates for YA2026 run from 0% to 24%.',120,940);
+   pages.push(c)}
+  return pages;
+}
+async function exportPdf(){
+  if(!(window.jspdf&&window.jspdf.jsPDF)){printFallback();return}
+  try{await document.fonts.ready}catch(e){}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({orientation:'landscape',unit:'pt',format:[960,540]});
+  buildPages().forEach((c,i)=>{if(i)doc.addPage([960,540],'landscape');doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,960,540)});
+  doc.save('tax-estimate-YA2026.pdf');toast('PDF saved');
+}
+(function(){const m=location.hash.match(/^#d=(.+)$/);if(!m)return;try{const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')))));restore(o,false)}catch(e){}})();
+
+// events
+document.querySelectorAll('#tax input,#tax select').forEach(e=>e.addEventListener('input',()=>{if(['nkids','mum'].includes(e.id))drawKids();calc()}));
+$('estcpf').addEventListener('click',ev=>{ev.preventDefault();const sal=parseFloat(prompt('Monthly salary (S$), Singapore Citizen / PR, age 55 and below:'))||0;const a=age=>age>=70?4:age>=65?3:age>=60?2:age>=55?1:0;$('cpf').value=Math.round(cpfRelief(sal,a(n('age'))));calc()});
+document.querySelectorAll('#cpf-tab input,#cpf-tab select').forEach(e=>e.addEventListener('input',calcCpf));
+document.querySelectorAll('#nr input,#nr select').forEach(e=>e.addEventListener('input',calcNr));
+document.querySelectorAll('#nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  $(b.dataset.t==='cpf'?'cpf-tab':b.dataset.t).classList.add('on');
+}));
+function printFallback(){
+  const L=window.LAST,esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  $('report').innerHTML=`<h1>YA2026 income tax estimate</h1><p>${new Date().toLocaleDateString('en-SG')}</p><p><b>Estimated tax payable: ${S(L.net)}</b> · Chargeable income ${S(L.chg)} · Effective rate ${P(L.eff)}</p><table>${L.steps.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}<tr><td><b>Tax payable</b></td><td><b>${S(L.net)}</b></td></tr></table><p style="margin-top:12px;font-size:10px">Estimate based on IRAS YA2026 figures, not tax advice. Your Notice of Assessment from IRAS is what counts.</p>`;
+  window.print();
+}
+$('dl').addEventListener('click',()=>exportPdf());
+document.querySelectorAll('input[type=number]').forEach(i=>i.addEventListener('focus',()=>i.select()));
+drawKids();calc();calcCpf();calcNr();
+</script>
+</body>
+</html>
